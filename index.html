@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter Prank</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    #num {
+      font-size: 72px;
+      font-weight: bold;
+      color: #58a6ff;
+      margin: 12px 0;
+    }
+    #msg {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 24px;
+      border: 2px solid #f85149;
+      border-radius: 10px;
+      background: #2a1215;
+      color: #ff7b72;
+      font-size: 24px;
+    }
+    button {
+      margin-top: 18px;
+      padding: 10px 18px;
+      font-size: 16px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>Loading sequence...</div>
+  <div id="num">1</div>
+  <div id="msg">Your phone is hacked<br><small>(Just a prank!)</small></div>
+  <button id="restart" style="display:none;" onclick="start()">Replay</button>
+
+  <script>
+    let timer;
+    function start() {
+      clearInterval(timer);
+      let i = 1;
+      const numEl = document.getElementById("num");
+      const msgEl = document.getElementById("msg");
+      const btnEl = document.getElementById("restart");
+
+      msgEl.style.display = "none";
+      btnEl.style.display = "none";
+      numEl.textContent = i;
+
+      timer = setInterval(() => {
+        i++;
+        numEl.textContent = i;
+        if (i >= 1000) {
+          clearInterval(timer);
+          msgEl.style.display = "block";
+          btnEl.style.display = "inline-block";
+        }
+      }, 5);
+    }
+    start();
+  </script>
+</body>
+</html>
